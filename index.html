@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maha's Boutique</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============ ANNOUNCEMENT BAR ============ -->
+    <div class="announcement-bar">
+        <p>Maha's Boutique — Where tradition meets your personal style.</p>
+    </div>
+
+    <!-- ============ NAVIGATION ============ -->
+    <header class="navbar" id="navbar">
+        <div class="nav-left">
+            <a href="#collections">Shop</a>
+            <a href="#story">Our Story</a>
+            <a href="#featured" class="nav-new">New Arrivals <span class="badge">New</span></a>
+            <a href="#contact">Book an Appointment</a>
+        </div>
+        <div class="nav-center">
+            <a href="#home" class="logo-text">Maha's Boutique</a>
+        </div>
+        <div class="nav-right">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="#"><i class="far fa-heart"></i></a>
+            <a href="#"><i class="fas fa-shopping-bag"></i></a>
+        </div>
+    </header>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <!-- NOTE: Hero section background image – Set via CSS. Add your wide banner image as 'hero-bg.jpg' -->
+
+        <!-- Lotus decorations -->
+        <img src="top lotus.png" alt="Lotus Top" class="hero-lotus hero-lotus-top">
+        <img src="bottom lotus.png" alt="Lotus Bottom" class="hero-lotus hero-lotus-bottom">
+
+        <div class="hero-content">
+            <div class="hero-logo-icon">
+                <!-- IMAGE: Boutique logo/icon (small decorative logo shown above the title in hero) -->
+                <img src="logo-icon.png" alt="Maha's Boutique Logo">
+            </div>
+            <h1 class="hero-title">Maha's Boutique</h1>
+            <p class="hero-subtitle">A TRIBUTE TO THE ONES WHO GAVE<br>WITHOUT NAME, AND LOVED WITHOUT NOISE.</p>
+            <div class="hero-divider"></div>
+            <a href="#collections" class="btn-outline">VIEW COLLECTION</a>
+            <div class="hero-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DECORATIVE BORDER ============ -->
+    <div class="ornament-border"></div>
+
+    <!-- ============ ABOUT / LETTER SECTION ============ -->
+    <section class="letter-section" id="about">
+        <!-- Kolam background video -->
+        <video class="kolam-video" autoplay muted loop playsinline>
+            <source src="kolam.mp4" type="video/mp4">
+        </video>
+        <div class="kolam-overlay"></div>
+        <div class="letter-container">
+            <div class="letter-left">
+                <!-- IMAGE: About section Left – Full-body traditional outfit photo (girl in saree/dress) -->
+                <img src="letter-portrait.jpeg" alt="Maha's Portrait">
+            </div>
+            <div class="letter-book">
+                <h4>TO YOUR LITTLE UNIVERSE,</h4>
+                <p>
+                    We don't rush what we make because we were never taught to make things fast, only right. What leaves our hands carries our time, our warmth, and our love tucked into it.
+                </p>
+                <p>
+                    Maha's Boutique will always stay that way: honest, handmade, and human. We promise to create with the same heart we began with, to choose love over shortcuts, and to keep this space feeling like home — for us and for you.
+                </p>
+                <p class="letter-sign">
+                    WITH LOVE,<br>
+                    <span class="signature">Maha</span>
+                </p>
+            </div>
+            <div class="letter-right">
+                <!-- IMAGE: About section Right – Lifestyle/craft photo (handmade vibes, girl posing) -->
+                <img src="letter-craft.jpg" alt="Handmade Craft">
+                <p class="handwritten-tag">Handmade, heart-held<br>and unapologetically real.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DECORATIVE BORDER ============ -->
+    <div class="ornament-border"></div>
+
+    <!-- ============ SHOP BY COLLECTION ============ -->
+    <section class="collections-section" id="collections">
+        <div class="section-bg-pattern"></div>
+        <div class="section-header">
+            <h2 class="section-title">Shop by Collection</h2>
+            <p class="section-desc">Made for mornings, celebrations, memories and more.<br>Shop your way through every chapter.</p>
+        </div>
+        <div class="collection-grid">
+            <div class="collection-card">
+                <!-- IMAGE: Collection card – Sarees (girl wearing saree, vertical/portrait crop) -->
+                <img src="collection-sarees.jpg" alt="Sarees Collection">
+                <h3>· SAREES ·</h3>
+            </div>
+            <div class="collection-card">
+                <!-- IMAGE: Collection card – Salwar Set (girl wearing salwar set, vertical/portrait crop) -->
+                <img src="collection-salwar.jpg" alt="Salwar Set Collection">
+                <h3>· SALWAR SET ·</h3>
+            </div>
+            <div class="collection-card">
+                <!-- IMAGE: Collection card – Anarkali (girl wearing anarkali dress, vertical/portrait crop) -->
+                <img src="collection-anarkali.jpg" alt="Anarkali Collection">
+                <h3>· ANARKALI ·</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURED PRODUCTS ============ -->
+    <section class="featured-section" id="featured">
+        <div class="section-header">
+            <p class="section-pre-title">✦ HANDPICKED FOR YOU ✦</p>
+            <h2 class="section-title accent">Your Most Loved Weaves</h2>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <!-- IMAGE: Product card 1 – Full outfit photo for this product -->
+                <img src="product-1.jpg" alt="Pure Chanderi Top with Kalamkari Dupatta">
+                <div class="product-info">
+                    <h4>Pure Chanderi Top with Kalamkari Dupatta</h4>
+                    <p class="price">Rs. 2,850.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <!-- IMAGE: Product card 2 – Full outfit photo for this product -->
+                <img src="product-2.jpg" alt="Green Anarkali with Half White Dupatta">
+                <div class="product-info">
+                    <h4>Green Anarkali with Half White Dupatta</h4>
+                    <p class="price">Rs. 3,799.00</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <!-- IMAGE: Product card 3 – Full outfit photo for this product -->
+                <img src="product-3.jpg" alt="Red Pure Kota Hand Embroidered Top">
+                <div class="product-info">
+                    <h4>Red Pure Kota Hand Embroidered Top</h4>
+                    <p class="price">Rs. 3,599.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ OUR STORY SECTION ============ -->
+    <section class="story-section" id="story">
+        <div class="story-container">
+            <div class="story-images">
+                <!-- IMAGE: Our Story – Image 1 (close-up portrait, black & white recommended) -->
+                <img src="story-1.jpeg" alt="Our Story Image 1">
+                <!-- IMAGE: Our Story – Image 2 (candid/lifestyle portrait photo) -->
+                <img src="story-2.jpg" alt="Our Story Image 2">
+            </div>
+            <div class="story-text">
+                <span class="story-label">OUR STORY</span>
+                <h2>Carry Worlds Nobody Gave You;<br>Make Them Bow Anyway.</h2>
+                <p>Maha's Boutique is the story of passion, heritage, and a love for handmade artistry. Every thread tells a tale of tradition meeting modern grace.</p>
+                <a href="#" class="btn-bordered">Read More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HERITAGE BANNER ============ -->
+    <section class="heritage-banner" id="heritage">
+        <!-- NOTE: Heritage banner background image – Set via CSS. Add your lifestyle photo as 'heritage-bg.jpg' -->
+        <div class="heritage-overlay"></div>
+        <div class="heritage-content">
+            <h2><em>Because heritage isn't in museums,<br>it's in the way she folds her saree.</em></h2>
+            <a href="#collections" class="btn-solid">VIEW ALL COLLECTION</a>
+        </div>
+    </section>
+
+    <!-- ============ INSTAGRAM GALLERY ============ -->
+    <section class="instagram-section" id="gallery">
+        <div class="section-header">
+            <h2 class="section-title">Follow Us on Instagram</h2>
+            <p class="section-desc">@mahasboutique</p>
+        </div>
+        <div class="insta-grid">
+            <!-- IMAGE: Instagram grid photo 1 (any lifestyle/outfit square photo) -->
+            <img src="insta-1.jpg" alt="Instagram 1">
+            <!-- IMAGE: Instagram grid photo 2 -->
+            <img src="insta-2.jpg" alt="Instagram 2">
+            <!-- IMAGE: Instagram grid photo 3 -->
+            <img src="insta-3.jpg" alt="Instagram 3">
+            <!-- IMAGE: Instagram grid photo 4 -->
+            <img src="insta-4.jpg" alt="Instagram 4">
+            <!-- IMAGE: Instagram grid photo 5 -->
+            <img src="insta-5.jpg" alt="Instagram 5">
+            <!-- IMAGE: Instagram grid photo 6 -->
+            <img src="insta-6.jpg" alt="Instagram 6">
+        </div>
+    </section>
+
+    <!-- ============ CONTACT / APPOINTMENT SECTION ============ -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Book an Appointment</h2>
+                <p>Visit us for a personalized styling experience. We'd love to help you find the perfect outfit for your next occasion.</p>
+                <div class="contact-details">
+                    <div class="detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <!-- REPLACE: Add your actual address below -->
+                        <span>Senthoor Complex, Velayuthampalayam bye-pass, Velayuthampalayam, TamilNadu-639117</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-phone"></i>
+                        <!-- REPLACE: Add your actual phone number below -->
+                        <span>+91 98942 99874</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-envelope"></i>
+                        <!-- REPLACE: Add your actual email below -->
+                        <span>mahasboutique@gmail.com</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon – Sat: 10 AM – 8 PM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="tel" placeholder="Phone Number">
+                    <select>
+                        <option value="" disabled selected>Select Occasion</option>
+                        <option>Wedding</option>
+                        <option>Festival</option>
+                        <option>Casual</option>
+                        <option>Custom Design</option>
+                        <option>Other</option>
+                    </select>
+                    <textarea placeholder="Tell us what you're looking for..." rows="4"></textarea>
+                    <button type="submit" class="btn-solid">BOOK NOW</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col">
+                <h3 class="footer-logo">Maha's Boutique</h3>
+                <p>Customise your style. Every piece tells a story of tradition, love, and handmade elegance.</p>
+                <div class="social-links">
+                    <!-- REPLACE: Add your actual social media links in the href attributes -->
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#collections">Shop</a>
+                <a href="#story">Our Story</a>
+                <a href="#featured">New Arrivals</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Collections</h4>
+                <a href="#">Sarees</a>
+                <a href="#">Salwar Sets</a>
+                <a href="#">Anarkali</a>
+                <a href="#">Custom Designs</a>
+            </div>
+            <div class="footer-col">
+                <h4>Stay Connected</h4>
+                <p>Subscribe for updates on new arrivals and exclusive offers.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Your email">
+                    <button type="button"><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Maha's Boutique. All Rights Reserved. | Crafted with <i class="fas fa-heart"></i></p>
+        </div>
+    </footer>
+
+    <!-- ============ SCROLL TO TOP ============ -->
+    <a href="#home" class="scroll-top" id="scrollTopBtn">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // Scroll-to-top button visibility
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 400) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll-triggered animations (Intersection Observer)
+        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(
+            '.collection-card, .product-card, .story-text, .story-images, ' +
+            '.contact-info, .contact-form, .letter-left, .letter-book, .letter-right'
+        ).forEach(el => observer.observe(el));
+
+        // Navbar shrink on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
