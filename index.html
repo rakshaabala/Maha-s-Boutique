@@ -115,17 +115,17 @@
         <div class="collection-grid">
             <div class="collection-card">
                 <!-- IMAGE: Collection card – Sarees (girl wearing saree, vertical/portrait crop) -->
-                <img src="collection-sarees.jpg" alt="Sarees Collection">
+                <img src="saree-set.jpg" alt="Sarees Collection">
                 <h3>· SAREES ·</h3>
             </div>
             <div class="collection-card">
                 <!-- IMAGE: Collection card – Salwar Set (girl wearing salwar set, vertical/portrait crop) -->
-                <img src="collection-salwar.jpg" alt="Salwar Set Collection">
+                <img src="salwar-set.jpg" alt="Salwar Set Collection">
                 <h3>· SALWAR SET ·</h3>
             </div>
             <div class="collection-card">
                 <!-- IMAGE: Collection card – Anarkali (girl wearing anarkali dress, vertical/portrait crop) -->
-                <img src="collection-anarkali.jpg" alt="Anarkali Collection">
+                <img src="anarkali-set.jpg" alt="Anarkali Collection">
                 <h3>· ANARKALI ·</h3>
             </div>
         </div>
@@ -139,24 +139,21 @@
         </div>
         <div class="products-grid">
             <div class="product-card">
-                <!-- IMAGE: Product card 1 – Full outfit photo for this product -->
-                <img src="product-1.jpg" alt="Pure Chanderi Top with Kalamkari Dupatta">
+                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&h=800&fit=crop&crop=top" alt="Pure Chanderi Top with Kalamkari Dupatta">
                 <div class="product-info">
                     <h4>Pure Chanderi Top with Kalamkari Dupatta</h4>
                     <p class="price">Rs. 2,850.00</p>
                 </div>
             </div>
             <div class="product-card">
-                <!-- IMAGE: Product card 2 – Full outfit photo for this product -->
-                <img src="product-2.jpg" alt="Green Anarkali with Half White Dupatta">
+                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&h=800&fit=crop&crop=top" alt="Green Anarkali with Half White Dupatta">
                 <div class="product-info">
                     <h4>Green Anarkali with Half White Dupatta</h4>
                     <p class="price">Rs. 3,799.00</p>
                 </div>
             </div>
             <div class="product-card">
-                <!-- IMAGE: Product card 3 – Full outfit photo for this product -->
-                <img src="product-3.jpg" alt="Red Pure Kota Hand Embroidered Top">
+                <img src="https://images.unsplash.com/photo-1609748340878-4301a65957da?w=600&h=800&fit=crop&crop=top" alt="Red Pure Kota Hand Embroidered Top">
                 <div class="product-info">
                     <h4>Red Pure Kota Hand Embroidered Top</h4>
                     <p class="price">Rs. 3,599.00</p>
@@ -199,21 +196,40 @@
             <h2 class="section-title">Follow Us on Instagram</h2>
             <p class="section-desc">@mahasboutique</p>
         </div>
-        <div class="insta-grid">
-            <!-- IMAGE: Instagram grid photo 1 (any lifestyle/outfit square photo) -->
-            <img src="insta-1.jpg" alt="Instagram 1">
-            <!-- IMAGE: Instagram grid photo 2 -->
-            <img src="insta-2.jpg" alt="Instagram 2">
-            <!-- IMAGE: Instagram grid photo 3 -->
-            <img src="insta-3.jpg" alt="Instagram 3">
-            <!-- IMAGE: Instagram grid photo 4 -->
-            <img src="insta-4.jpg" alt="Instagram 4">
-            <!-- IMAGE: Instagram grid photo 5 -->
-            <img src="insta-5.jpg" alt="Instagram 5">
-            <!-- IMAGE: Instagram grid photo 6 -->
-            <img src="insta-6.jpg" alt="Instagram 6">
+        <div class="insta-grid" id="instaGrid">
+            <!-- Dynamically loaded from admin dashboard -->
         </div>
     </section>
+
+    <!-- ============ INSTAGRAM GALLERY SCRIPT ============ -->
+    <script>
+    (function(){
+        var vids = JSON.parse(localStorage.getItem('mb_insta_videos') || '[]');
+        var grid = document.getElementById('instaGrid');
+        if(!vids.length){
+            /* Fallback static images when no admin videos exist */
+            for(var i=1;i<=6;i++){
+                grid.innerHTML += '<img src="insta-'+i+'.jpg" alt="Instagram '+i+'">';
+            }
+            return;
+        }
+        vids.forEach(function(v){
+            var card = document.createElement('a');
+            card.href = v.url;
+            card.target = '_blank';
+            card.rel = 'noopener';
+            card.className = 'insta-card';
+            if(v.thumbnail){
+                card.innerHTML = '<img src="'+v.thumbnail+'" alt="'+v.caption+'">'
+                    + '<div class="insta-overlay"><i class="fab fa-instagram"></i></div>';
+            } else {
+                card.innerHTML = '<div class="insta-placeholder-front"><i class="fab fa-instagram"></i></div>'
+                    + '<div class="insta-overlay"><i class="fab fa-instagram"></i></div>';
+            }
+            grid.appendChild(card);
+        });
+    })();
+    </script>
 
     <!-- ============ CONTACT / APPOINTMENT SECTION ============ -->
     <section class="contact-section" id="contact">
@@ -244,11 +260,11 @@
                 </div>
             </div>
             <div class="contact-form">
-                <form>
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <input type="tel" placeholder="Phone Number">
-                    <select>
+                <form id="contactForm">
+                    <input type="text" id="cfName" placeholder="Your Name" required>
+                    <input type="email" id="cfEmail" placeholder="Your Email" required>
+                    <input type="tel" id="cfPhone" placeholder="Phone Number">
+                    <select id="cfOccasion">
                         <option value="" disabled selected>Select Occasion</option>
                         <option>Wedding</option>
                         <option>Festival</option>
@@ -256,8 +272,9 @@
                         <option>Custom Design</option>
                         <option>Other</option>
                     </select>
-                    <textarea placeholder="Tell us what you're looking for..." rows="4"></textarea>
+                    <textarea id="cfMessage" placeholder="Tell us what you're looking for..." rows="4"></textarea>
                     <button type="submit" class="btn-solid">BOOK NOW</button>
+                    <p id="cfSuccess" style="display:none; color:#2e7d32; margin-top:12px; font-size:14px; text-align:center;">✓ Your enquiry has been submitted! We'll get back to you soon.</p>
                 </form>
             </div>
         </div>
@@ -357,6 +374,30 @@
             } else {
                 navbar.classList.remove('scrolled');
             }
+        });
+
+        // Contact form → save to localStorage for admin dashboard
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('cfName').value.trim();
+            const email = document.getElementById('cfEmail').value.trim();
+            const phone = document.getElementById('cfPhone').value.trim();
+            const occasion = document.getElementById('cfOccasion').value || 'Other';
+            const message = document.getElementById('cfMessage').value.trim();
+
+            let enquiries = [];
+            try { enquiries = JSON.parse(localStorage.getItem('mb_enquiries')) || []; } catch { enquiries = []; }
+
+            const newId = enquiries.length ? Math.max(...enquiries.map(e => e.id)) + 1 : 1;
+            const today = new Date().toISOString().split('T')[0];
+
+            enquiries.push({ id: newId, name, email, phone, occasion, message, date: today, read: false });
+            localStorage.setItem('mb_enquiries', JSON.stringify(enquiries));
+
+            this.reset();
+            const msg = document.getElementById('cfSuccess');
+            msg.style.display = 'block';
+            setTimeout(() => { msg.style.display = 'none'; }, 4000);
         });
     </script>
 

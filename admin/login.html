@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Maha's Boutique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fdf8f4 0%, #f4e9df 50%, #e8d5c4 100%);
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(123, 30, 58, 0.12);
+            width: 100%;
+            max-width: 420px;
+            padding: 48px 40px;
+            text-align: center;
+            animation: fadeUp 0.6s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #7b1e3a, #a62c4b);
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #f4e9df;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .login-container h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #3a2a2a;
+            margin-bottom: 6px;
+        }
+
+        .login-container .subtitle {
+            font-size: 13px;
+            color: #b89a82;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #5a4040;
+            margin-bottom: 6px;
+        }
+
+        .input-group .input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #e8d5c4;
+            border-radius: 12px;
+            padding: 0 14px;
+            transition: border-color 0.3s;
+            background: #fdf8f4;
+        }
+
+        .input-group .input-wrapper:focus-within {
+            border-color: #a62c4b;
+            background: white;
+        }
+
+        .input-group .input-wrapper i {
+            color: #d4b89a;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .input-group input {
+            width: 100%;
+            border: none;
+            background: none;
+            outline: none;
+            padding: 12px 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: #3a2a2a;
+        }
+
+        .input-group input::placeholder { color: #c9a882; }
+
+        .login-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            font-size: 12px;
+        }
+
+        .login-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+        .login-options input[type="checkbox"] {
+            accent-color: #7b1e3a;
+        }
+
+        .login-options a {
+            color: #7b1e3a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-options a:hover { text-decoration: underline; }
+
+        .error-msg {
+            display: none;
+            font-size: 12px;
+            color: #c0392b;
+            background: #fdf0f0;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #7b1e3a, #a62c4b);
+            color: #f4e9df;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(123, 30, 58, 0.3);
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .login-btn:hover {
+            box-shadow: 0 8px 25px rgba(123, 30, 58, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .login-footer {
+            margin-top: 28px;
+            font-size: 12px;
+            color: #b89a82;
+        }
+
+        .login-footer a {
+            color: #7b1e3a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 480px) {
+            .login-container { padding: 36px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-icon"><i class="fas fa-gem"></i></div>
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to Maha's Boutique Admin Panel</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="mahas@gmail.com" required>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+            </div>
+            <p class="error-msg" id="errorMsg"></p>
+            <div class="login-options">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="#">Forgot password?</a>
+            </div>
+            <button type="submit" class="login-btn">SIGN IN</button>
+        </form>
+
+        <p class="login-footer">Back to <a href="../index.html">Main Website</a></p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (email === 'mahas@gmail.com' && password === 'admin123') {
+                errorMsg.style.display = 'none';
+                window.location.href = 'dashboard.html';
+            } else {
+                errorMsg.textContent = 'Invalid email or password. Please try again.';
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
